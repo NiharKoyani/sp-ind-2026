@@ -1,0 +1,13 @@
+export const products = [
+  { id: 'brass-cable-gland', name: 'Brass Cable Glands', category: 'Electrical', description: 'Brass cable glands for cable entry and termination, with standard and drawing-based configurations.', options: { Variants: 'BW, CW, A1 and A2', Threads: 'ISO metric, BA, BSW, UNC and UNF', Finishes: 'Natural, nickel, silver and tin' } },
+  { id: 'brass-inserts', name: 'Brass Inserts', category: 'Plumbing', description: 'Male and female brass inserts for PPR and other thermoplastic pipe fittings.', options: { Threads: 'BSP and BSPT', Knurling: 'Cross or straight', Finishes: 'Brass, nickel and chrome' } },
+  { id: 'brass-fittings', name: 'Brass Fittings', category: 'Plumbing', description: 'Brass components for pipe and fitting assemblies. Share your application and connection requirements for a quote.' },
+  { id: 'brassspindle', name: 'Brass Spindles', category: 'Plumbing', description: 'Brass spindles for ceramic fittings. Include your drawing or the mating component details when requesting a quote.' },
+  { id: 'brassanglevalves', name: 'Brass Angle Valves', category: 'Plumbing', description: 'Angle valves for plumbing installations. Specify the inlet and outlet connections required for your application.' },
+  { id: 'brasswastecoupling', name: 'Brass Waste Couplings', category: 'Plumbing', description: 'Brass waste couplings for sanitary drainage fittings. Include the fixture and outlet dimensions with your enquiry.' },
+  { id: 'brass-male-bush', name: 'Brass Male Bushes', category: 'Machined & forged', description: 'Brass bushes for machine fittings and assemblies across marine, chemical and general engineering applications.' },
+  { id: 'brass-sanitary-parts', name: 'Brass Sanitary Parts', category: 'Plumbing', description: 'Forged tees, sanitary handles, knobs and other components for sanitary fittings.', options: { Manufacture: 'Forged, cast or machined', Customisation: 'Size, shape and design' } },
+  { id: 'brass-nuts', name: 'Brass Nuts', category: 'Machined & forged', description: 'A range of brass nuts for fastening applications, including hex, wing and check nuts.', options: { Finishes: 'Nickel, tin, copper and black nickel' } },
+  { id: 'brass-forging-parts', name: 'Brass Forging Parts', category: 'Machined & forged', description: 'Forged brass components for industrial assemblies. Share your part drawing to discuss your requirements.' },
+  { id: 'brass-geyser-parts', name: 'Brass Geyser Parts', category: 'Plumbing', description: 'Brass components for water heater assemblies. Include the part drawing and intended application with your enquiry.' },
+];
