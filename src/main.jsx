@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'motion/react';
 import { products } from './products';
 import './style.css';
 
@@ -33,20 +34,56 @@ function Footer() {
   return <footer><div className="wrap footer-grid"><Brand /><div><strong>Explore</strong><a href="#/products">Product catalogue</a><a href="#/about">About S P Industries</a><a href="#/quality">Quality</a></div><div><strong>Get in touch</strong><a href={'mailto:' + email}>{email}</a><a href="tel:+919428273259">{phone}</a><span>Jamnagar, Gujarat, India</span></div></div><div className="wrap copyright">© {new Date().getFullYear()} S P Industries</div></footer>;
 }
 function ProductImage({ product, loading }) {
-  const url = image(product.id);
+  const url = product.image;
   return <div className="product-image"><img src={url} alt={product.name} loading={loading} /></div>;
 }
+function ProductGallery({ product }) {
+  const [selected, setSelected] = useState(0);
+  const photos = product.images;
+  const reduceMotion = useReducedMotion();
+  return <div className="product-gallery">
+    <div className="product-image">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.img key={photos[selected]} src={photos[selected]} alt={product.name + ' — view ' + (selected + 1)}
+          initial={{ opacity: reduceMotion ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: reduceMotion ? 1 : 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.16 }} />
+      </AnimatePresence>
+    </div>
+    {photos.length > 1 && <div className="gallery-thumbnails" role="group" aria-label="Product photos">
+      {photos.map((photo, index) => (
+        <button key={photo} type="button" aria-label={'View photo ' + (index + 1)}
+          aria-pressed={selected === index} onClick={() => setSelected(index)}>
+          <img src={photo} alt="" loading="lazy" />
+        </button>
+      ))}
+    </div>}
+  </div>;
+}
 function Cards({ items }) {
-  return <div className="grid">{items.map(product => <a className="card" key={product.id} href={'#/products/' + product.id}><ProductImage product={product} loading="lazy" /><div className="card-copy"><span className="eyebrow">{product.category}</span><h3>{product.name}</h3><span className="text-link">View details</span></div></a>)}</div>;
+  const reduceMotion = useReducedMotion();
+  return <motion.div className="grid" layout={!reduceMotion}>
+    {items.map((product, index) => (
+      <motion.a className="card" key={product.id} href={'#/products/' + product.id}
+        layout={!reduceMotion} initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        whileHover={reduceMotion ? undefined : { y: -4 }}
+        whileTap={reduceMotion ? undefined : { scale: 0.985 }}
+        transition={{ duration: reduceMotion ? 0 : 0.3, delay: reduceMotion ? 0 : Math.min(index, 6) * 0.035, layout: { duration: 0.25 } }}>
+        <ProductImage product={product} loading="lazy" />
+        <div className="card-copy"><span className="eyebrow">{product.category}</span><h3>{product.name}</h3><span className="text-link">View details</span></div>
+      </motion.a>
+    ))}
+  </motion.div>;
 }
 function Home() {
+  const reduceMotion = useReducedMotion();
   return <>
-    <section className="hero"><div className="wrap hero-grid"><div className="hero-copy">
+    <section className="hero"><div className="wrap hero-grid"><motion.div className="hero-copy" initial={reduceMotion ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
       <p className="eyebrow">Manufacturer &amp; exporter · Jamnagar, India</p>
       <h1>Precision brass<br /><em>components.</em></h1>
       <p>Explore brass components for electrical, plumbing and industrial applications, including parts made to your requirements.</p>
       <div className="actions"><a className="button" href="#/products">Explore products</a><a className="button outline" href="#/contact">Request a quote</a></div>
-    </div><div className="hero-image"><img src={image('hero')} alt="Brass cable glands and machined components" /></div></div></section>
+    </motion.div><motion.div className="hero-image" initial={reduceMotion ? false : { opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: reduceMotion ? 0 : 0.12 }}><img src={image('hero')} alt="Brass cable glands and machined components" /></motion.div></div></section>
     <section className="wrap section"><div className="section-heading"><div><p className="eyebrow">Product catalogue</p><h2>Explore our range</h2></div><a className="button secondary" href="#/products">View all products</a></div><Cards items={products.slice(0, 3)} /></section>
     <section className="feature"><div className="wrap feature-grid"><div><p className="eyebrow">Custom manufacturing</p><h2>Have a part drawing?</h2></div><div><p>Share your drawing, quantity and finish requirements so we can discuss the right component for your application.</p><a className="button" href="#/contact">Discuss your requirements</a></div></div></section>
   </>;
@@ -72,8 +109,8 @@ function Detail({ product }) {
   const related = products.filter(item => item.id !== product.id && item.category === product.category).slice(0, 3);
   return <><section className="wrap section">
     <a className="text-link" href="#/products">Back to products</a>
-    <div className="detail"><ProductImage product={product} /><div><p className="eyebrow">{product.category}</p><h1>{product.name}</h1><p>{product.description}</p>
-    <dl>{Object.entries({ Material: 'Brass', ...product.options }).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    <div className="detail"><ProductGallery key={product.id} product={product} /><div><p className="eyebrow">{product.category}</p><h1>{product.name}</h1><p>{product.description}</p>
+    <dl>{Object.entries({ Material: product.category === 'Door Hardware' ? 'Confirm with enquiry' : 'Brass', ...product.options }).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     <a className="button" href={quoteLink(product)}>Request a quote</a></div></div>
   </section>{related.length > 0 && <section className="wrap section related"><h2>Related products</h2><Cards items={related} /></section>}</>;
 }
@@ -101,6 +138,7 @@ function getRoute() {
   return (window.location.hash.slice(1) || '/').replace(/\/+$/, '') || '/';
 }
 function App() {
+  const reduceMotion = useReducedMotion();
   const [route, setRoute] = useState(getRoute);
   useEffect(() => {
     const handleChange = () => setRoute(getRoute());
@@ -121,6 +159,6 @@ function App() {
   if (page === 'products' && product && route === '/products/' + id) content = <Detail product={product} />;
   if (route === '/about' || route === '/quality') content = <Company quality={page === 'quality'} />;
   if (route === '/contact' || (page === 'contact' && product && route === '/contact/' + id)) content = <Contact key={route} product={product} />;
-  return <><a className="skip" href="#main" onClick={event => { event.preventDefault(); document.getElementById('main').focus(); }}>Skip to content</a><Header route={route} /><main id="main" tabIndex="-1" key={route}>{content}</main><Footer /></>;
+  return <><a className="skip" href="#main" onClick={event => { event.preventDefault(); document.getElementById('main').focus(); }}>Skip to content</a><Header route={route} /><motion.main id="main" tabIndex="-1" key={route} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.3 }}>{content}</motion.main><Footer /></>;
 }
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(<MotionConfig reducedMotion="user"><App /></MotionConfig>);
