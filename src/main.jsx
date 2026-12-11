@@ -15,7 +15,7 @@ function quoteLink(product) {
   return product ? '#/contact/' + product.id : '#/contact';
 }
 function Brand() {
-  return <a className="brand" href="#/" aria-label="S P Industries home"><b>SP</b><span>S P INDUSTRIES<small>PRECISION BRASS COMPONENTS</small></span></a>;
+  return <a className="brand" href="#/" aria-label="S P Industries home"><img className="brand-logo" src={import.meta.env.BASE_URL + 'images/sp-logo.png'} alt="" width="45" height="45" /><span>S P INDUSTRIES<small>PRECISION BRASS COMPONENTS</small></span></a>;
 }
 function Header({ route }) {
   const [open, setOpen] = useState(false);

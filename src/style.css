@@ -19,7 +19,7 @@ main:focus{outline:none}
 header{background:var(--paper);border-bottom:1px solid var(--line);position:relative;z-index:2}
 .header-inner{min-height:82px;display:flex;justify-content:space-between;align-items:center;gap:1.5rem}
 .brand{display:inline-flex;align-items:center;gap:.75rem;font-weight:800;line-height:1.2;white-space:nowrap}
-.brand b{display:grid;place-items:center;background:var(--ink);color:var(--gold);width:45px;height:45px;font-size:1.22rem;border-radius:4px;letter-spacing:-.06em}
+.brand-logo{display:block;object-fit:contain;width:45px;height:45px;flex-shrink:0}
 .brand small{display:block;margin-top:.3rem;font-size:.66rem;letter-spacing:.09em;font-weight:700;color:var(--muted)}
 nav{display:flex;gap:clamp(.8rem,2vw,2rem);align-items:center;font-size:.93rem;font-weight:650}
 nav>a[aria-current]{text-decoration:underline;text-underline-offset:.35em;text-decoration-color:#af7128;text-decoration-thickness:2px}
@@ -88,7 +88,7 @@ form p{color:var(--muted);font-size:.94rem;margin-bottom:1rem}
 footer{border-top:1px solid #38413b}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.5rem;padding-block:2.6rem}
 .footer-grid .brand{align-self:start}
-.footer-grid .brand b{background:var(--gold);color:var(--ink)}
+
 .footer-grid .brand small,.footer-grid div a,.footer-grid div span,.copyright{color:#ccd4cd}
 .footer-grid div a,.footer-grid div span,.footer-grid strong{display:block;margin-bottom:.3rem}
 .footer-grid div a:hover{text-decoration:underline}
